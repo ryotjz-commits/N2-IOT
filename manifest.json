@@ -1,0 +1,22 @@
+
+{
+  "id": "./",
+  "name": "N2 IOT",
+  "short_name": "N2 IOT",
+  "description": "N2 IOT Smart Home Control Center tanpa Blynk",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1319",
+  "theme_color": "#0d1319",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
