@@ -1,0 +1,209 @@
+
+/* NOVIA HOME V5 — responsive sidebar/dashboard visual layer */
+:root {
+  --nh-bg: #0b141e; --nh-panel: #142335; --nh-panel-2: #192b40;
+  --nh-line: #26384c; --nh-text: #edf4fb; --nh-muted: #91a2b5;
+  --nh-accent: #08a9c9; --nh-green: #24cf80;
+}
+body { background:var(--nh-bg)!important; color:var(--nh-text); }
+.app-shell { max-width:1440px; margin:0 auto; }
+.topbar { position:sticky; top:0; z-index:30; background:rgba(20,35,53,.96)!important;
+  border-bottom:1px solid var(--nh-line); backdrop-filter:blur(14px); }
+.sidebar-trigger { display:inline-flex; align-items:center; justify-content:center;
+  width:44px;height:44px;border:1px solid var(--nh-line);border-radius:14px;
+  background:var(--nh-panel-2);color:var(--nh-text);font-size:22px;cursor:pointer; }
+.sidebar-backdrop { position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.62); }
+.sidebar-backdrop[hidden] { display:none; }
+.novia-sidebar { position:fixed; z-index:90; inset:0 auto 0 0; width:min(330px,86vw);
+  display:flex; flex-direction:column; padding:22px 18px 18px;
+  background:#142335; border-right:1px solid #26384c;
+  transform:translateX(-105%); transition:transform .24s ease; overflow:auto; }
+.novia-sidebar.is-open { transform:translateX(0); }
+.sidebar-heading { display:flex; align-items:center; gap:12px; padding:4px 4px 22px;
+  border-bottom:1px solid #26384c; margin-bottom:18px; }
+.sidebar-brand-mark,.profile-avatar { display:grid; place-items:center; flex:none;
+  width:44px;height:44px;border-radius:14px;background:#08a9c9;color:white;font-weight:800; }
+.sidebar-heading strong,.sidebar-profile strong { display:block; letter-spacing:.04em; }
+.sidebar-heading small,.sidebar-profile small { display:block;color:#91a2b5;font-size:11px;margin-top:3px; }
+.sidebar-close { margin-left:auto;border:0;background:transparent;color:#edf4fb;font-size:28px; }
+.sidebar-section-label { color:#91a2b5;font-size:12px;font-weight:800;letter-spacing:.12em;
+  margin:14px 8px 8px; }
+.sidebar-link { display:flex;align-items:center;gap:14px;width:100%;padding:13px 12px;
+  border:0;border-radius:13px;background:transparent;color:#cbd7e4;text-align:left;
+  font:inherit;cursor:pointer;margin:2px 0; }
+.sidebar-link span { width:24px;text-align:center;font-size:20px; }
+.sidebar-link:hover,.sidebar-link.is-current { background:#eaf2f8;color:#142335; }
+.sidebar-bottom { margin-top:auto;padding-top:18px;border-top:1px solid #26384c; }
+.sidebar-profile { display:flex;align-items:center;gap:12px;padding:8px 8px 14px; }
+.profile-avatar { width:40px;height:40px;border-radius:50%; }
+.welcome { margin-top:22px; }
+.main-tabs { border:1px solid var(--nh-line);background:var(--nh-panel);border-radius:16px;padding:6px; }
+.main-tab { border-radius:12px; }
+.device-card,.automation-card,.stat-card,.panel-card {
+  background:var(--nh-panel)!important;border:1px solid var(--nh-line)!important;
+  border-radius:22px!important;box-shadow:none!important; }
+button, input, select { font:inherit; }
+@media(max-width:700px) {
+  .topbar { padding:10px 14px!important; gap:10px; }
+  .brand { min-width:0; }
+  .brand strong { font-size:15px; }
+  .welcome { padding:18px!important; }
+  .main-tabs { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px; }
+  .main-tab { padding:10px 4px!important;font-size:11px!important; }
+  #main-content { padding-left:14px!important;padding-right:14px!important; }
+  .device-grid,.stats-grid { gap:10px!important; }
+}
+
+/* Navigation is now exclusively in the drawer. Keep original tab buttons
+   in the DOM because app.js uses them as the canonical tab controller. */
+.main-tabs { display:none !important; }
+body.sidebar-visible { overflow:hidden; }
+.sidebar-trigger { position:relative; z-index:31; flex:0 0 44px; }
+.topbar { justify-content:flex-start; }
+.brand { flex:1 1 auto; }
+@media (min-width: 701px) {
+  .novia-sidebar { width:320px; }
+}
+
+
+/* ==========================================
+   NOVIA HOME V5 — FINAL SIDEBAR + THEME FIX
+   ========================================== */
+
+/* Logout stays at the very bottom of the drawer. */
+.sidebar-bottom { margin-top:auto !important; padding-top:18px; }
+.sidebar-logout {
+  display:flex !important; align-items:center; justify-content:flex-start;
+  gap:13px; width:100%; margin-top:8px; padding:13px 12px;
+  border:1px solid rgba(220,80,80,.22); border-radius:13px;
+  background:rgba(220,80,80,.09); color:#ff8585;
+  font:inherit; font-weight:700; text-align:left; cursor:pointer;
+}
+.sidebar-logout[hidden] { display:none !important; }
+.sidebar-logout:hover { background:rgba(220,80,80,.16); }
+
+/* Shared transition for surfaces that previously retained dark hard-coded colors. */
+body, .topbar, .novia-sidebar, .sidebar-heading, .sidebar-link,
+.sidebar-profile, .sidebar-trigger, .sidebar-close,
+.device-card, .automation-card, .connection-mode,
+.connection-mode-card, .summary-card, .reliability-panel,
+.reliability-history, .system-panel, .health-item,
+.health-meta > div, .schedule-item, .schedule-empty,
+.timer-countdown, .history-entry, .history-empty, .router-card,
+input, select, textarea, .theme-toggle {
+  transition: background-color .22s ease, color .22s ease,
+    border-color .22s ease, box-shadow .22s ease;
+}
+
+/* LIGHT MODE — sidebar, header and cards */
+html[data-theme="light"] body {
+  background:#f3f6fa !important; color:#203044 !important;
+}
+html[data-theme="light"] .topbar {
+  background:rgba(255,255,255,.96) !important;
+  border-color:#e1e7ef !important; color:#203044 !important;
+}
+html[data-theme="light"] .novia-sidebar {
+  background:#fff !important; border-color:#e1e7ef !important;
+  color:#203044 !important; box-shadow:12px 0 36px rgba(22,38,58,.12);
+}
+html[data-theme="light"] .sidebar-heading { border-color:#e1e7ef !important; }
+html[data-theme="light"] .sidebar-heading strong,
+html[data-theme="light"] .sidebar-profile strong { color:#203044 !important; }
+html[data-theme="light"] .sidebar-heading small,
+html[data-theme="light"] .sidebar-profile small,
+html[data-theme="light"] .sidebar-section-label { color:#738197 !important; }
+html[data-theme="light"] .sidebar-link { color:#42536a !important; }
+html[data-theme="light"] .sidebar-link:hover,
+html[data-theme="light"] .sidebar-link.is-current {
+  background:#eaf2fb !important; color:#176b9a !important;
+}
+html[data-theme="light"] .sidebar-bottom { border-color:#e1e7ef !important; }
+html[data-theme="light"] .sidebar-close { color:#203044 !important; }
+html[data-theme="light"] .sidebar-trigger {
+  background:#f2f6fa !important; color:#203044 !important; border-color:#dfe6ef !important;
+}
+html[data-theme="light"] .device-card,
+html[data-theme="light"] .automation-card,
+html[data-theme="light"] .connection-mode,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .reliability-panel,
+html[data-theme="light"] .reliability-history,
+html[data-theme="light"] .system-panel,
+html[data-theme="light"] .health-item,
+html[data-theme="light"] .health-meta > div,
+html[data-theme="light"] .schedule-item,
+html[data-theme="light"] .schedule-empty,
+html[data-theme="light"] .timer-countdown,
+html[data-theme="light"] .history-entry,
+html[data-theme="light"] .history-empty,
+html[data-theme="light"] .router-card,
+html[data-theme="light"] .panel-card {
+  background:#fff !important; color:#203044 !important; border-color:#e2e8f0 !important;
+}
+html[data-theme="light"] .connection-mode-card {
+  background:#f3f7fc !important; color:#203044 !important; border-color:#e2e8f0 !important;
+}
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] label,
+html[data-theme="light"] .section-heading,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .device-card h3,
+html[data-theme="light"] .automation-card h3 {
+  color:#203044 !important;
+}
+html[data-theme="light"] p,
+html[data-theme="light"] .muted,
+html[data-theme="light"] .count-label,
+html[data-theme="light"] .summary-note,
+html[data-theme="light"] .info-note,
+html[data-theme="light"] .demo-note,
+html[data-theme="light"] .connection-mode-note,
+html[data-theme="light"] .device-card > p {
+  color:#718096 !important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] .automation-card input,
+html[data-theme="light"] .automation-card select,
+html[data-theme="light"] .automation-card input[type="time"] {
+  color:#203044 !important; background:#f4f7fb !important;
+  border-color:#dce4ee !important; color-scheme:light;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder { color:#8a98aa !important; }
+html[data-theme="light"] .theme-toggle {
+  background:#f3f7fb !important; color:#34465d !important; border-color:#dce4ee !important;
+}
+html[data-theme="light"] .sidebar-logout {
+  color:#c53e48 !important; background:#fff1f1 !important; border-color:#f4d6d8 !important;
+}
+
+/* DARK MODE — explicit inverse palette for every sidebar surface. */
+html[data-theme="dark"] body { background:#0b141e !important; color:#edf4fb !important; }
+html[data-theme="dark"] .topbar {
+  background:rgba(20,35,53,.96) !important; color:#edf4fb !important; border-color:#26384c !important;
+}
+html[data-theme="dark"] .novia-sidebar {
+  background:#142335 !important; color:#edf4fb !important; border-color:#26384c !important;
+}
+html[data-theme="dark"] .sidebar-heading { border-color:#26384c !important; }
+html[data-theme="dark"] .sidebar-heading strong,
+html[data-theme="dark"] .sidebar-profile strong,
+html[data-theme="dark"] .sidebar-close { color:#edf4fb !important; }
+html[data-theme="dark"] .sidebar-link { color:#cbd7e4 !important; }
+html[data-theme="dark"] .sidebar-link:hover,
+html[data-theme="dark"] .sidebar-link.is-current {
+  background:#eaf2f8 !important; color:#142335 !important;
+}
+html[data-theme="dark"] .sidebar-section-label,
+html[data-theme="dark"] .sidebar-heading small,
+html[data-theme="dark"] .sidebar-profile small { color:#91a2b5 !important; }
+html[data-theme="dark"] .sidebar-bottom { border-color:#26384c !important; }
+html[data-theme="dark"] .sidebar-trigger {
+  background:#192b40 !important; color:#edf4fb !important; border-color:#26384c !important;
+}

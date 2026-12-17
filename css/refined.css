@@ -1,0 +1,112 @@
+/* =========================================================
+   NOVIA HOME V4/V5 — RELIABILITY & HISTORY EXTENSIONS
+   Contains only monitor/history-specific selectors.
+   Core/shared components are defined in style.css;
+   automation components are defined in automation.css.
+========================================================= */
+
+.reliability-panel { position: relative; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.monitor-refresh {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface-soft);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.monitor-refresh:disabled { opacity: .55; cursor: wait; }
+.monitor-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.health-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 14px; }
+.health-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  background: var(--surface);
+}
+.health-item > div { min-width: 0; display: grid; gap: 5px; }
+.health-item small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .06em; }
+.health-item strong { color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
+.health-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 4px color-mix(in srgb,var(--warning) 13%,transparent); }
+.health-item[data-health="online"] .health-dot { background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb,var(--success) 13%,transparent); }
+.health-item[data-health="offline"] .health-dot { background: var(--danger); box-shadow: 0 0 0 4px color-mix(in srgb,var(--danger) 13%,transparent); }
+.health-meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 10px; }
+.health-meta > div { min-width: 0; display: grid; gap: 5px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); }
+.health-meta span { color: var(--muted); font-size: 9px; }
+.health-meta strong { color: var(--text); font-size: 10px; overflow-wrap: anywhere; }
+.health-footnote { margin: 12px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+
+.reliability-history { position: relative; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.history-clear {
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+.history-clear:hover { border-color: var(--danger); color: var(--danger); }
+.history-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.history-description { margin: 12px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.history-summary { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-size: 9px; }
+.connection-history-list { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; }
+.history-entry { position: relative; display: grid; grid-template-columns: 12px minmax(0,1fr); gap: 11px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+.history-marker { width: 8px; height: 8px; margin: 5px 0 0 1px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 4px color-mix(in srgb,var(--warning) 13%,transparent); }
+.history-online .history-marker { background: var(--success); box-shadow: 0 0 0 4px color-mix(in srgb,var(--success) 13%,transparent); }
+.history-offline .history-marker { background: var(--danger); box-shadow: 0 0 0 4px color-mix(in srgb,var(--danger) 13%,transparent); }
+.history-content { min-width: 0; display: grid; gap: 4px; }
+.history-content strong { color: var(--text); font-size: 11px; }
+.history-content span { color: var(--muted); font-size: 9px; line-height: 1.45; }
+.history-content time { color: var(--muted); font-size: 9px; opacity: .8; }
+.history-empty { padding: 18px 8px; color: var(--muted); text-align: center; font-size: 10px; }
+
+@media (max-width: 520px) {
+  .health-grid { grid-template-columns: 1fr; }
+  .health-meta { grid-template-columns: 1fr 1fr; }
+  .health-meta > div:last-child { grid-column: 1 / -1; }
+  .history-summary { font-size: 8px; }
+  .history-clear { padding: 7px 8px; font-size: 8px; }
+}
+
+/* Remote ESP32 health state */
+.health-footnote { margin: 12px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.device-unreachable .toggle-button { opacity: .58; cursor: not-allowed; }
+@media (max-width: 520px) { .health-meta { grid-template-columns: repeat(2,minmax(0,1fr)); } .health-meta > div:last-child { grid-column: auto; } }
+
+
+/* Informasi tambahan: ringkas, kontras, dan tetap selaras dengan tema. */
+.info-note {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft, var(--surface));
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.info-note strong { display: block; margin-bottom: 4px; color: var(--text); }
+.info-note ul { margin: 5px 0 0; padding-left: 18px; }
+.info-note li + li { margin-top: 3px; }
+.info-note b { color: var(--text); }
+@media (max-width: 520px) {
+  .info-note { padding: 10px 12px; font-size: 0.8rem; }
+}
